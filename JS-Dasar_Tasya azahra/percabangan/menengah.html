@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.menengah</title>
+</head>
+<body>
+    <!-- <script>
+        // soal 1 : Menentukan bilangan terbesar dari dua buah bilangan yang diinput yaitu x dan y
+        let x = prompt ("angka X:");
+        let y = prompt ("angka Y:");
+
+        if (x > y) {
+            alert(`${x} paling besar`);
+        } else {
+            alert(`${y} paling besar`);
+        }
+    </script>
+
+        <script>
+        // soal 2 : Menentukan jenis akar persamaan kuadrat berdasarkan nilai deskrimanan (D) apakah real berbeda (D>0), real sama (D=0) atau imaginer (D<0). Nilai D didapat dari hasil perhitungan koefisien x kuadrat (a), koefisisen x (b) dan konstanta (c).
+        let a = prompt ("angka X:");
+        let c = prompt ("nilai konstanta:");
+       
+        let d = b ** 2 - 4 * a * c;
+      
+        if (D > 0) {
+            alert("real  berbeda");
+        }
+        else if (D == 0) {
+            alert("real  sama");
+        }
+        else{
+            alert("akar emajiner");
+        }
+        
+    </script>
+
+        <script>
+        // soal 3 :	Menentukan nilai indeks akhir mahasiswa A,B,C,D atau E berdasarkan Nilai Akhir (NA) dari perihitungan komponen nilai UTS,UAS dan Tugas, dengan bobot nilai berturut-turut adalah 35%,45% dan 20%. Dengan ketentuan sebagai berikut:
+        // A Jika 80<=NA<=100
+        // B Jika 70<=NA<80
+        // C Jika 50<=NA<70
+        // D Jika 40<=NA<50
+        // E Jika NA<40
+
+        let  uts = prompt("Masukan nilai UTS");
+        let  uas = prompt("Masukan nilai UAS");
+        let  tugas = prompt("Masukan nilai Tugas");
+
+        let na = (35 / 100 * uts) + (45 / 100 * uas) + (20 / 100 * tugas);
+
+        if (NA >= 80 && NA <= 100 ) {
+            alert ("A")
+        } else if (NA >= 70 && NA < 80 ) {
+            alert ("B")
+        }  else if (NA >= 50 && NA < 70 ) {
+            alert ("C")
+        }  else if (NA >= 40 && NA < 50 ) {
+            alert ("D")
+        }    else  {
+            alert ("E")
+        }
+
+    </script>
+
+    <script>
+    // soal 4 : Menentukan Bilangan terbesar dari tiga buah bilangan yang diinput dari alat masukan x,y dan z. Dengan asumsi x,y dan z nilainya berbeda
+    // let x = parseInt(prompt ("masukan nilai x"));
+    // let y = parseInt(prompt ("masukan nilai y"));
+    // let z = parseInt(prompt ("masukan nilai z"));
+
+    if (x > y && x > z) {
+        alert(`x adalah angka yang terbesar yaitu ${x}`);
+    } else if (y > x && y > z) {
+        alert(`y adalah angka yang terbesar yaitu ${y}`);
+    } else {
+        alert(`z adalah angka yang terbesar yaitu ${z}`);
+    }
+ 
+
+</script>
+
+    <script>
+    // soal 5 : Menentukan letak kuadran sebuah titik (x,y) yang diinput dari alat masukan apakah berada di kuadran I,II,III atau kuadran IV.
+        let x = prompt("masukan titik x");
+        let y = prompt("masukan titik y");
+        if (x > 0 && y > 0) {
+            alert("titik berada dikuadrat I");
+        } else if (x < 0 && y > 0) {
+            alert ("titik berada dikuadrat II");
+        } else if (x < 0 && y < 0) {
+            alert ("titik berada dikuadrat III");
+        } else if (x > 0 && y < 0) {
+            alert ("titik berada dikuadrat IV");
+        }
+       
+           
+    </script>
+
+        <script>
+        // soal 6 : Menentukan Hari Keberapa dalam tahun berjalan, berdasarkan tanggal dan bulan yang diinput pada tahun berjalan. (Asumsi bulan februari=28 hari). Contoh jika diinput tanggal 20 bulan 1, maka Hari Ke 20. Jika diinput tanggal 1 bulan 3, maka Hari Ke-60 (31+28+1) dst.
+        let tanggal = prompt ("masukan bulan");
+        let bulan = parseInt(prompt ("masukan tanggal"));
+        
+        let januari = 3;
+        let februari = 30;
+        let maret = 31;
+        let april = 30;
+        let mei = 30;
+        let juni = 30;
+        let juli = 30;
+        let agustus = 30;
+        let september = 30;
+        let oktober = 30;
+        let november = 30;
+        let desember = 31;
+
+        if (bulan == 1) {
+            alert(tanggal);
+        }
+        else if(bulan == 2){
+            alert(januari + tanggal);
+        }
+        else if(bulan == 3){
+            alert(januari + februari + tanggal);
+        }
+        else if(bulan == 4){
+            alert(januari + februari + maret + tanggal);
+        }
+        else if(bulan == 5){
+            alert(januari + februari + maret + april + tanggal);
+        }
+        else if(bulan == 6){
+            alert(januari + februari + maret + april + mei + tanggal);
+        }
+       else if(bulan == 7){
+            alert(januari + februari + maret + april + mei + juni + tanggal);
+        }
+       else if(bulan == 8){
+            alert(januari + februari + maret + april + mei + juni + juli + tanggal);
+        }
+       else if(bulan == 9){
+            alert(januari + februari + maret + april + mei + juni + juli + agustus + tanggal);
+        }
+       else if(bulan == 10){
+            alert(januari + februari + maret + april + mei + juni + juli + agustus + september + tanggal);
+        }
+       else if(11){
+            alert(januari + februari + maret + april + mei + juni + juli + agustus + september + oktober + tanggal);
+        }
+       else if(12){
+            alert(januari + februari + maret + april + mei + juni + juli + agustus + september + oktober + november + tanggal);
+        }
+       else if(13){
+            alert(januari + februari + maret + april + mei + juni + juli + agustus + september + oktober + november + desember + tanggal);
+        }
+    </script> -->
+</body>
+</html>

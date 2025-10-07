@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mahir</title>
+</head>
+<body>
+    <!-- <script>
+    // soal 1: Menghitung n!, dimana n>=0, 0!=1
+    let n = parseInt(prompt("Masukan n (n >= 0):"));
+    if (n < 0) {
+      alert("Input harus n >= 0.");
+    }else{
+        let faktorial = 1;
+        let i = 1;
+
+    while (i <= n) {
+        faktorial *=i;
+        i++
+        }
+    alert("Hasil inputan dari" + n + "adalah:" + faktorial);
+   }
+   </script>
+
+  <script>
+    // soal 2: Menghitung n!, dimana n>=0, 0!=1, dengan tampilan sebagai berikut, jika diinput n=5, maka keluarannya harus 5!=5*4*3*2*1=120
+    let n = prompt("Masukkan angka n");
+    let hasil = 1;
+    let tampilan = n + "! = ";
+
+        while(n > 0){
+    hasil *= n;
+    tampilan += n;
+    if(n > 1){
+        tampilan += "*";
+    }
+        n--;
+    }
+
+    tampilan += " = " + hasil;
+
+    console.log(tampilan)
+
+  </script>
+
+  <script>
+    // Soal 3: Menampilkan Deret Fibonacci
+function tampilkanDeretFibonacci() {
+    const jumlah = Number(prompt("Masukkan jumlah angka Fibonacci yang diinginkan:"));
+    
+    if (isNaN(jumlah) || jumlah <= 0) {
+        console.log("Input tidak valid. Jumlah harus angka positif.");
+        return;
+    }
+    
+    if (jumlah === 1) {
+        alert("Deret Fibonacci:\n0");
+        return;
+    }
+
+    let deret = [0, 1];
+    for (let i = 2; i < jumlah; i++) {
+        let berikutnya = deret[i - 1] + deret[i - 2];
+        deret.push(berikutnya);
+    }
+    
+    alert(`Deret Fibonacci (${jumlah} angka):\n${deret.join(', ')}`);
+}
+  </script>
+
+ <script>
+    // Soal 4: Menghitung Pembagi Bersama Terbesar (PBB/GCD)
+    function hitungPBB() {
+    const a = Number(prompt("Masukkan bilangan pertama (a):"));
+    const b = Number(prompt("Masukkan bilangan kedua (b):"));
+    
+    if (isNaN(a) || isNaN(b)) {
+        console.log("Input harus berupa angka.");
+        return;
+    }
+
+    let num1 = Math.abs(Math.round(a));
+    let num2 = Math.abs(Math.round(b));
+
+    if (num1 === 0 && num2 === 0) {
+        alert("PBB tak terdefinisi untuk (0, 0)");
+        return;
+    }
+    if (num1 === 0) {
+        alert(`PBB dari ${a} dan ${b} adalah ${num2}`);
+        return;
+    }
+    
+    while (num2) {
+        [num1, num2] = [num2, num1 % num2];
+    }
+    
+    alert(`Pembagi Bersama Terbesar dari ${a} dan ${b} adalah ${num1}`);
+}
+
+ </script>
+
+<script>
+    //Soal 5: Pemilihan Ketua Kelas (Simulasi Menu dan Otentikasi)
+    function pemilihanKetuaKelas() {
+    const kandidat = {
+        1: { nama: "Rumana", suara: 0 },
+        2: { nama: "Muhidin", suara: 0 }
+    };
+
+    const USERNAME = "panitia";
+    const PASSWORD = "admin";
+    
+    let running = true;
+
+    while (running) {
+        let menuTampilan = "Kandidat Ketua Kelas:\n[1] Rumana\n[2] Muhidin\n[3] Cetak Rekap (khusus panitia)\nMasukan Pilihan: ";
+
+        const pilihan = prompt(menuTampilan);
+
+        if (pilihan === '1' || pilihan === '2') {
+            const noKandidat = Number(pilihan);
+            kandidat[noKandidat].suara += 1;
+            console.log(`Suara untuk ${kandidat[noKandidat].nama} telah direkam.`);
+        } 
+        else if (pilihan === '3') {
+            const user = prompt("Masukkan Username Panitia:");
+            const pass = prompt("Masukkan Password Panitia:");
+
+            if (user === USERNAME && pass === PASSWORD) {
+                let rekap = "--- Hasil Rekapitulasi Suara ---\n";
+                rekap += `${kandidat[1].nama}: ${kandidat[1].suara} suara\n`;
+                rekap += `${kandidat[2].nama}: ${kandidat[2].suara} suara\n`;
+                rekap += "-----------------------------------";
+                alert(rekap);
+                running = false; 
+            } else {
+                alert("Username atau Password salah. Kembali ke menu utama.");
+            }
+        } 
+        else {
+            console.log("Pilihan tidak valid.");
+        }
+    }
+}
+</script>
+
+<script>
+    // Soal 6: Mencetak Pola Bintang (a, b, c, d)
+
+    function polaBintang(n) {
+    if (isNaN(n) || n <= 0) {
+        console.log("Input N harus angka positif.");
+        return;
+    }
+
+    // 6a: Segitiga Siku-siku Kanan Bawah
+    let hasilA = "Pola 6a:\n";
+    for (let i = 1; i <= n; i++) {
+        let baris = "";
+        for (let j = 1; j <= i; j++) {
+            baris += "* ";
+        }
+        hasilA += baris.trimEnd() + "\n";
+    }
+    console.log(hasilA);
+
+    // 6b: Segitiga dengan Nol
+    let hasilB = "Pola 6b:\n";
+    for (let i = 1; i <= n; i++) {
+        let baris = "";
+        for (let j = 1; j <= i; j++) {
+            if (j === i) {
+                baris += "* ";
+            } else {
+                baris += "0 ";
+            }
+        }
+        hasilB += baris.trimEnd() + "\n";
+    }
+    console.log(hasilB);
+
+    // 6c: Pola X (Ganjil)
+    if (n % 2 !== 0) {
+        let hasilC = "Pola 6c:\n";
+        for (let i = 0; i < n; i++) {
+            let baris = "";
+            for (let j = 0; j < n; j++) {
+                if (i === j || i + j === n - 1) {
+                    baris += "* ";
+                } else {
+                    baris += "0 ";
+                }
+            }
+            hasilC += baris.trimEnd() + "\n";
+        }
+        console.log(hasilC);
+    } else {
+        console.log("Pola 6c diabaikan karena N bukan bilangan ganjil.");
+    }
+    
+    // 6d: Pola Segitiga Kanan (Terbalik) dengan Nol
+    let hasilD = "Pola 6d:\n";
+    if (n >= 3) {
+        for (let i = 1; i <= n; i++) {
+            let baris = "";
+            // Cetak 0 (n - i) kali
+            for (let j = 0; j < n - i; j++) {
+                baris += "0";
+            }
+            // Cetak * (2*i - 1) kali
+            for (let k = 0; k < (2 * i - 1); k++) {
+                baris += "*";
+            }
+             hasilD += baris + "\n";
+          }
+     } else {
+         console.log("Pola 6d diabaikan karena N < 3.");
+     }
+     console.log(hasilD);
+ }
+</script> -->
+</body>
+</html>

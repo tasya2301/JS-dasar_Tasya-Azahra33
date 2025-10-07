@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>menu (segitiga,keliling lingkaran,bilangan Prima)</title>
+</head>
+<body>
+    <script>
+    const PI = Math.PI;
+
+    function Prima(n) {
+        if (!Number.isInteger(n) || n <= 1) return false;
+        for (let i = 2; i <= n / 2; i++) {
+            if (n % i === 0) return false;
+        }
+        return true;
+    }
+
+    function Hitung(pilih, nilai1, nilai2) {
+        switch (pilih) {
+            case 1:
+                if (nilai1 <= 0 || nilai2 <= 0) return "Kesalahan: Angka harus positif.";
+                return (nilai1 * nilai2) / 2;
+            case 2:
+                if (nilai1 <= 0) return "Kesalahan: Jari-jari harus positif.";
+                return 2 * PI * nilai1;
+            case 3:
+                return Prima(nilai1); 
+            default: return null;
+        }
+    }
+
+    while (true) {
+        let PilihanMenu = prompt(`KALKULATOR:\n[1] Segitiga (alas,tinggi)\n[2] Lingkaran (jari-jari)\n[3] Prima (angka)\n[4] KELUAR`);
+
+        if (!PilihanMenu || PilihanMenu === '4') { alert("Selesai."); break; }
+
+        let p = parseInt(PilihanMenu.trim());
+        if (!(p >= 1 && p <= 3)) { alert("Pilihan salah!"); continue; }
+
+        let Hasil, A1, A2 = 0; 
+        
+        if (p === 1) {
+            A1 = parseInt(prompt("Masukkan Alas:"));
+            A2 = parseInt(prompt("Masukkan Tinggi:"));
+        } else {
+            A1 = parseInt(prompt("Masukkan Angka:"));
+        }
+        
+        Hasil = Hitung(p, A1, A2); 
+
+        if (typeof Hasil === 'string') {
+            alert(Hasil);
+        } else if (p === 3) {
+            let StatusPrima = Hasil ? "adalah bilangan PRIMA" : "bukan bilangan PRIMA";
+            alert(`Angka ${A1} ${StatusPrima}.`);
+        } else if (isNaN(Hasil)) {
+            alert("Kesalahan: Input harus angka!");
+        } else {
+            alert("HASIL: " + Hasil);
+        }
+    }
+    </script>
+</body>
+</html>

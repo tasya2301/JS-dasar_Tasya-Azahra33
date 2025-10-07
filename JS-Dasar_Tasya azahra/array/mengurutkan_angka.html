@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mengurutkan angka</title>
+</head>
+<body>
+    <script>
+    function urutkanAngka(arr) {
+    let baru = [...arr]; // salin array biar tidak mengubah aslinya
+    baru.sort(function(a, b) {
+        return a - b;
+    });
+    return baru;
+}
+
+// Contoh pemanggilan
+let angka = [7.5, 2.1, 9.0, 3.3];
+console.log("Angka terurut:", urutkanAngka(angka));
+
+    </script>
+</body>
+</html>
